@@ -1,0 +1,40 @@
+---
+import '../global.css';
+import { Font } from 'astro:assets';
+import { Nav } from '../components/nav';
+
+type Props = {
+  title: string;
+  brand: string;
+  hasSidebar?: boolean;
+};
+
+const { title, brand, hasSidebar = false } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <Font cssVariable="--font-lato" preload />
+    <Font cssVariable="--font-inconsolata" />
+    <title>{title}</title>
+  </head>
+  <body class="dark-palette">
+    <!-- Load theme before paint -->
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.body.classList.remove('dark-palette');
+          document.body.classList.add('light-palette');
+        }
+      })();
+    </script>
+    <Nav brand={brand} showSidebarToggle={hasSidebar} client:load />
+    <slot />
+  </body>
+</html>
